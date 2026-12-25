@@ -40,6 +40,7 @@ jq -e '
 ' dist/windows-keyboard-for-mac-profile.json >/dev/null
 node tests/spotlight.mjs dist/windows-keyboard-for-mac-profile.json
 node tests/browser-history.mjs dist/windows-keyboard-for-mac-profile.json
+node tests/hidutil.mjs
 
 jq -e '
   (.complex_modifications.rules[-1].description ==

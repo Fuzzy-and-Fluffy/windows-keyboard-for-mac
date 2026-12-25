@@ -4,6 +4,8 @@
 
 - Fixed Ctrl+H hiding the browser: it now opens History in Safari, Chrome,
   Edge, Brave, Firefox and Opera in the device-scoped edition.
+- Fixed the installer and doctor reading an all-`(null)` `hidutil` table, as
+  printed by newer macOS, as an active UserKeyMapping.
 
 ## 0.4.2 — 2026-09-10
 
