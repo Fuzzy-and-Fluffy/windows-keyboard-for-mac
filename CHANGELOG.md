@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Fixed Ctrl+H hiding the browser: it now opens History in Safari, Chrome,
+  Edge, Brave, Firefox and Opera in the device-scoped edition.
+
 ## 0.4.2 — 2026-09-10
 
 - Fixed Windows-key taps, Win+R, and Win+S leaving Spotlight hidden on macOS

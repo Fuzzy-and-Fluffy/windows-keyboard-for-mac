@@ -66,6 +66,8 @@ The final screenshot action still follows the macOS Screenshot shortcut settings
 | Alt+F4 in Chrome, Edge, Safari, Firefox, Brave, or Opera | Close the current window, including all of its tabs (`Command+Shift+W`) |
 | Alt+F4 in Finder | Close the front Finder window regardless of its tab count |
 | Alt+F4 in other apps | Close the front window (`Command+W`) |
+| Ctrl+H in Safari, Chrome, Edge, or Brave | Open History (`Command+Y`) |
+| Ctrl+H in Firefox or Opera | Open History (`Command+Shift+H`) |
 | Alt+Left / Right | Navigate back / forward |
 | Ctrl+Shift+Esc | Force Quit window |
 | Ctrl+Alt+Delete | Lock screen |

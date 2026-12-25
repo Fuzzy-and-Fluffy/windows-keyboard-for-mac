@@ -28,6 +28,26 @@ const browserBundles = [
   "^org\\.mozilla\\.firefox"
 ];
 
+// Windows Ctrl+H opens History. Command+H would hide the browser on macOS.
+const historyShortcuts = [
+  {
+    bundles: [
+      "^com\\.apple\\.Safari$",
+      "^com\\.brave\\.Browser$",
+      // Chrome's release channels, not installed web apps (com.google.Chrome.app.*).
+      "^com\\.google\\.Chrome(\\.(beta|dev|canary))?$",
+      "^com\\.microsoft\\.edgemac$"
+    ],
+    key: "y",
+    modifiers: ["left_command"]
+  },
+  {
+    bundles: ["^com\\.operasoftware\\.Opera$", "^org\\.mozilla\\.firefox"],
+    key: "h",
+    modifiers: ["left_command", "left_shift"]
+  }
+];
+
 const appSpecificCloseWindowBundles = [
   ...browserBundles,
   "^com\\.apple\\.finder$"
@@ -500,7 +520,16 @@ rules.push(
       to: [toKey("r", ["left_command", "left_shift"])],
       conditions: [browserIf],
       description: "Shift+F5 reloads without cache where supported."
-    })
+    }),
+    ...historyShortcuts.map(({ bundles, key, modifiers }) =>
+      manipulator({
+        key: "h",
+        mandatory: ["command"],
+        to: [toKey(key, modifiers)],
+        conditions: [appIf(bundles)],
+        description: "Ctrl+H opens browser History."
+      })
+    )
   ])
 );
 

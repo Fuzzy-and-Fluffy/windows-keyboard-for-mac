@@ -183,6 +183,8 @@ Highlights:
 
 - common Windows `Ctrl` editing shortcuts work automatically;
 - physical `Win+Space` switches input source;
+- `Ctrl+H` opens History in supported browsers instead of hiding them, in the
+  device-scoped edition;
 - the public profile does not reserve `Ctrl+Space` for a particular app; users can choose their own dictation shortcut;
 - `Ctrl+Shift+3/4/5` invoke the corresponding macOS screenshot shortcuts;
 - `Win+Shift+S` captures a selected area;
