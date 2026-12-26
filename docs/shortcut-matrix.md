@@ -145,7 +145,7 @@ Supported terminal bundle IDs include Terminal, iTerm2, WezTerm, Warp, Alacritty
 
 This preserves `Ctrl+C` interrupt behavior instead of turning it into Copy.
 
-The VS Code integrated terminal also receives `Option+Escape` for `Ctrl+Space`.
+In the VS Code integrated terminal, `Ctrl+Space` sends Escape twice to the shell.
 
 VS Code's integrated terminal shares an application identifier with its code
 editor, so it is not included in the terminal application list. See the

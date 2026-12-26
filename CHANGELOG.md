@@ -3,7 +3,7 @@
 ## 0.4.3 — 2026-12-26
 
 - Added Ctrl+Space for suggestions in VS Code in the device-scoped edition.
-  The integrated terminal also receives Option+Escape.
+  In the integrated terminal, the shell receives Escape twice.
 - Fixed Ctrl+H hiding the browser: it now opens History in Safari, Chrome,
   Edge, Brave, Firefox and Opera in the device-scoped edition.
 - Fixed the installer and doctor reading an all-`(null)` `hidutil` table, as

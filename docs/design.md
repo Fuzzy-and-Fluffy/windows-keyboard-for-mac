@@ -65,8 +65,7 @@ Physical `Ctrl+Space` normally becomes `Command+Space`, which can open Spotlight
 Only in VS Code (`com.microsoft.VSCode`), the device-scoped profile sends
 `Option+Escape`, a default Trigger Suggest shortcut. macOS can intercept
 `Control+Space` for input switching, and `Command+I` can start Inline Chat.
-Karabiner sees the same app in the integrated terminal, so it sends
-`Option+Escape` there too.
+In the integrated terminal, the shell receives Escape twice.
 
 ## Standard function keys on selected Windows keyboards
 

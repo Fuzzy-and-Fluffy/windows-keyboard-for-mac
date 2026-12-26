@@ -76,6 +76,9 @@ and iTerm2. VS Code's editor and integrated terminal share an application
 identifier. Adding all of VS Code to the terminal list would also change
 editing shortcuts in the editor.
 
+In the device-scoped edition, `Ctrl+Space` opens suggestions in the editor.
+In the integrated terminal, the shell receives Escape twice.
+
 An optional workaround is to use VS Code's `terminalFocus` context. The example
 below handles the Command events that this project's shortcut layer produces
 from physical Ctrl. It uses VS Code's documented

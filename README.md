@@ -186,7 +186,7 @@ Highlights:
 - `Ctrl+H` opens History in supported browsers instead of hiding them, in the
   device-scoped edition;
 - in the device-scoped edition, `Ctrl+Space` opens suggestions in VS Code;
-  its integrated terminal receives the same `Option+Escape` shortcut;
+  in its integrated terminal, the shell receives Escape twice;
 - `Ctrl+Shift+3/4/5` invoke the corresponding macOS screenshot shortcuts;
 - `Win+Shift+S` captures a selected area;
 - `Alt+Tab` switches apps, while `Alt+F4` closes the active top-level browser or Finder window instead of merely closing its current tab;
