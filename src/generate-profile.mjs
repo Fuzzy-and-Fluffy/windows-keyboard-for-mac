@@ -448,6 +448,14 @@ rules.push(
 rules.push(
   rule("[Windows Keyboard for Mac 05] Editing and tab exceptions", [
     manipulator({
+      key: "spacebar",
+      mandatory: ["command"],
+      // Command+I can start Inline Chat and Control+Space can switch input sources.
+      to: [toKey("escape", ["left_option"])],
+      conditions: [appIf(["^com\\.microsoft\\.VSCode$"])],
+      description: "Ctrl+Space triggers suggestions in VS Code."
+    }),
+    manipulator({
       key: "y",
       mandatory: ["command"],
       to: [toKey("z", ["left_command", "left_shift"])],

@@ -185,7 +185,8 @@ Highlights:
 - physical `Win+Space` switches input source;
 - `Ctrl+H` opens History in supported browsers instead of hiding them, in the
   device-scoped edition;
-- the public profile does not reserve `Ctrl+Space` for a particular app; users can choose their own dictation shortcut;
+- in the device-scoped edition, `Ctrl+Space` opens suggestions in VS Code;
+  its integrated terminal receives the same `Option+Escape` shortcut;
 - `Ctrl+Shift+3/4/5` invoke the corresponding macOS screenshot shortcuts;
 - `Win+Shift+S` captures a selected area;
 - `Alt+Tab` switches apps, while `Alt+F4` closes the active top-level browser or Finder window instead of merely closing its current tab;
@@ -227,7 +228,7 @@ The tests cover profile generation, device scoping, JSON-with-comments input, in
 
 ## Privacy and public distribution
 
-Windows Keyboard for Mac does not contain app-specific defaults, user names, email
+Windows Keyboard for Mac does not contain personal shortcuts, user names, email
 addresses, local file paths, or a pre-enrolled keyboard. It does not include
 telemetry or make network requests. The installer stores only the selected
 keyboard model identifiers and rollback state in the user's local Karabiner

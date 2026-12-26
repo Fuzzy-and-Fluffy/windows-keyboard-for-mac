@@ -45,7 +45,7 @@ Because physical Ctrl becomes Command before complex rules are evaluated, these 
 | Ctrl+Shift+3 | Command+Shift+3 | Full-screen screenshot |
 | Ctrl+Shift+4 | Command+Shift+4 | Selected-area screenshot |
 | Ctrl+Shift+5 | Command+Shift+5 | Screenshot and recording controls |
-| Ctrl+Space | Command+Space | Normal translated shortcut; not reserved for a particular app |
+| Ctrl+Space | Option+Escape in VS Code, otherwise normal translation | Trigger Suggest in the VS Code editor (device-scoped edition) |
 
 The final screenshot action still follows the macOS Screenshot shortcut settings. If those shortcuts were customized, the customized macOS action runs.
 
@@ -144,6 +144,8 @@ Supported terminal bundle IDs include Terminal, iTerm2, WezTerm, Warp, Alacritty
 | Ctrl+Shift+N / T / W | New window / new tab / close |
 
 This preserves `Ctrl+C` interrupt behavior instead of turning it into Copy.
+
+The VS Code integrated terminal also receives `Option+Escape` for `Ctrl+Space`.
 
 VS Code's integrated terminal shares an application identifier with its code
 editor, so it is not included in the terminal application list. See the
