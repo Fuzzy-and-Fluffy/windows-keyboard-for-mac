@@ -38,7 +38,11 @@ jq -e '
     )
   ] | length) == 1
 ' dist/windows-keyboard-for-mac-profile.json >/dev/null
-node tests/spotlight.mjs dist/windows-keyboard-for-mac-profile.json
+profile=dist/windows-keyboard-for-mac-profile.json
+node tests/spotlight.mjs "$profile"
+node tests/browser-history.mjs "$profile"
+node tests/suggest.mjs "$profile"
+node tests/hidutil.mjs
 
 jq -e '
   (.complex_modifications.rules[-1].description ==

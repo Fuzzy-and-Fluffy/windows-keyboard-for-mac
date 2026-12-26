@@ -4893,6 +4893,48 @@
           {
             "type": "basic",
             "from": {
+              "key_code": "spacebar",
+              "modifiers": {
+                "mandatory": [
+                  "command"
+                ],
+                "optional": [
+                  "caps_lock"
+                ]
+              }
+            },
+            "to": [
+              {
+                "key_code": "escape",
+                "modifiers": [
+                  "left_option"
+                ]
+              }
+            ],
+            "conditions": [
+              {
+                "type": "device_if",
+                "identifiers": [
+                  {
+                    "vendor_id": 0,
+                    "product_id": 0,
+                    "is_keyboard": true,
+                    "description": "__WINDOWS_KEYBOARD_FOR_MAC_TARGETS__"
+                  }
+                ]
+              },
+              {
+                "type": "frontmost_application_if",
+                "bundle_identifiers": [
+                  "^com\\.microsoft\\.VSCode$"
+                ]
+              }
+            ],
+            "description": "Ctrl+Space triggers suggestions in VS Code."
+          },
+          {
+            "type": "basic",
+            "from": {
               "key_code": "y",
               "modifiers": {
                 "mandatory": [
@@ -5364,6 +5406,95 @@
               }
             ],
             "description": "Shift+F5 reloads without cache where supported."
+          },
+          {
+            "type": "basic",
+            "from": {
+              "key_code": "h",
+              "modifiers": {
+                "mandatory": [
+                  "command"
+                ],
+                "optional": [
+                  "caps_lock"
+                ]
+              }
+            },
+            "to": [
+              {
+                "key_code": "y",
+                "modifiers": [
+                  "left_command"
+                ]
+              }
+            ],
+            "conditions": [
+              {
+                "type": "device_if",
+                "identifiers": [
+                  {
+                    "vendor_id": 0,
+                    "product_id": 0,
+                    "is_keyboard": true,
+                    "description": "__WINDOWS_KEYBOARD_FOR_MAC_TARGETS__"
+                  }
+                ]
+              },
+              {
+                "type": "frontmost_application_if",
+                "bundle_identifiers": [
+                  "^com\\.apple\\.Safari$",
+                  "^com\\.brave\\.Browser$",
+                  "^com\\.google\\.Chrome(\\.(beta|dev|canary))?$",
+                  "^com\\.microsoft\\.edgemac$"
+                ]
+              }
+            ],
+            "description": "Ctrl+H opens browser History."
+          },
+          {
+            "type": "basic",
+            "from": {
+              "key_code": "h",
+              "modifiers": {
+                "mandatory": [
+                  "command"
+                ],
+                "optional": [
+                  "caps_lock"
+                ]
+              }
+            },
+            "to": [
+              {
+                "key_code": "h",
+                "modifiers": [
+                  "left_command",
+                  "left_shift"
+                ]
+              }
+            ],
+            "conditions": [
+              {
+                "type": "device_if",
+                "identifiers": [
+                  {
+                    "vendor_id": 0,
+                    "product_id": 0,
+                    "is_keyboard": true,
+                    "description": "__WINDOWS_KEYBOARD_FOR_MAC_TARGETS__"
+                  }
+                ]
+              },
+              {
+                "type": "frontmost_application_if",
+                "bundle_identifiers": [
+                  "^com\\.operasoftware\\.Opera$",
+                  "^org\\.mozilla\\.firefox"
+                ]
+              }
+            ],
+            "description": "Ctrl+H opens browser History."
           }
         ]
       },

@@ -589,6 +589,21 @@ function chooseTargets(options, candidates) {
     });
 }
 
+// True only for output that certainly holds no mapping. Newer macOS prints one
+// row per HID service; every row must read (null). Anything else counts as active.
+function hidutilShowsNoMapping(output) {
+  var value = output.trim();
+  if (["", "(null)", "null", "[]"].indexOf(value) !== -1) return true;
+  var lines = value.split(/[\r\n]+/);
+  return (
+    lines.length > 1 &&
+    /^RegistryID\s+Key\s+Value$/.test(lines[0].trim()) &&
+    lines.slice(1).every(function (line) {
+      return /^[0-9a-fA-F]+\s+UserKeyMapping\s+\(null\)$/.test(line.trim());
+    })
+  );
+}
+
 function verifyNoSystemLayerConflicts(targets, skipChecks) {
   if (skipChecks) return;
 
@@ -618,14 +633,7 @@ function verifyNoSystemLayerConflicts(targets, skipChecks) {
     ["property", "--get", "UserKeyMapping"],
     true
   );
-  var value = hidutil.stdout.trim();
-  if (
-    hidutil.status === 0 &&
-    value !== "" &&
-    value !== "(null)" &&
-    value !== "null" &&
-    value !== "[]"
-  ) {
+  if (hidutil.status === 0 && !hidutilShowsNoMapping(hidutil.stdout)) {
     throw new Error(
       "hidutil UserKeyMapping is active. Remove it before installing Windows Keyboard for Mac so there is only one translation layer."
     );
@@ -1108,12 +1116,7 @@ function doctor(options) {
     true
   ).stdout.trim();
   report.hidutil_user_key_mapping = hidutil || "(empty)";
-  if (
-    hidutil !== "" &&
-    hidutil !== "(null)" &&
-    hidutil !== "null" &&
-    hidutil !== "[]"
-  ) {
+  if (!hidutilShowsNoMapping(hidutil)) {
     report.issues.push("hidutil UserKeyMapping is active.");
   }
   report.healthy = report.issues.length === 0;

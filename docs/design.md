@@ -61,11 +61,11 @@ mapping. Launching `com.apple.Spotlight` can leave the search UI hidden on
 macOS Tahoe; emitting the native key also avoids depending on a customized
 Spotlight keyboard shortcut.
 
-The distributable profile intentionally contains no application-specific
-shortcut exceptions. Physical `Ctrl+Space` therefore follows the core
-modifier translation and reaches macOS as `Command+Space`. Users choose their
-own third-party app shortcuts after installation and should avoid combinations
-reserved by the shortcut matrix.
+Physical `Ctrl+Space` normally becomes `Command+Space`, which can open Spotlight.
+Only in VS Code (`com.microsoft.VSCode`), the device-scoped profile sends
+`Option+Escape`, a default Trigger Suggest shortcut. macOS can intercept
+`Control+Space` for input switching, and `Command+I` can start Inline Chat.
+In the integrated terminal, the shell receives Escape twice.
 
 ## Standard function keys on selected Windows keyboards
 

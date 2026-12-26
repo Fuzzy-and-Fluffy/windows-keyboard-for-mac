@@ -8,9 +8,9 @@
 - Enroll only user-confirmed physical Windows keyboards. Keep the device
   registry additive and never replace it with a blanket `is_keyboard: true`
   rule that could affect Apple, built-in, virtual, or Mac-mode keyboards.
-- Preserve physical `Win+Space` as the host Mac's input-source action. Keep
-  the public profile free of app-specific shortcuts; physical `Ctrl+Space`
-  follows the core `Ctrl` to `Command` translation. Discover per-Mac system
+- Preserve physical `Win+Space` as the host Mac's input-source action. Only
+  VS Code (`com.microsoft.VSCode`) overrides plain physical `Ctrl+Space`
+  with `Option+Escape`. Keep other apps' existing behavior. Discover per-Mac system
   shortcuts instead of copying one Mac's key codes; open Spotlight with its
   native `apple_vendor_keyboard_key_code` event.
 - Keep install, add-keyboard, and uninstall transactional: validate, back up,
